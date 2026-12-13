@@ -18,7 +18,11 @@
         "script": [
             "Expand-7zipArchive \"$dir\\$fname\" \"$dir\\_extract\" -Removal",
             "$nested = \"$dir\\_extract\\`$_2_\"",
-            "if (Test-Path $nested) { Get-ChildItem $nested -Force | Move-Item -Destination $dir -Force }",
+            "if (Test-Path $nested) {",
+            "    Get-ChildItem $nested -Force | Move-Item -Destination $dir -Force",
+            "} else {",
+            "    Get-ChildItem \"$dir\\_extract\" -Force | Where-Object { $_.Name -notlike '`$PLUGINSDIR' } | Move-Item -Destination $dir -Force",
+            "}",
             "Remove-Item \"$dir\\_extract\" -Recurse -Force -ErrorAction SilentlyContinue",
             "Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue"
         ]
@@ -30,29 +34,18 @@
             "NectarLink"
         ]
     ],
-    "post_install": [
-        "$target = \"$env:LOCALAPPDATA\\NectarLink\"",
-        "$store  = \"$persist_dir\\NectarLink\"",
-        "New-Item -ItemType Directory -Force -Path $store | Out-Null",
-        "if ((Test-Path $target) -and ((Get-Item $target -Force).LinkType -ne 'Junction')) {",
-        "    Get-Process nectarlink-desktop -ErrorAction SilentlyContinue | Stop-Process -Force",
-        "    Copy-Item \"$target\\*\" $store -Recurse -Force -ErrorAction SilentlyContinue",
-        "    Remove-Item $target -Recurse -Force -ErrorAction SilentlyContinue",
-        "}",
-        "if (!(Test-Path $target)) {",
-        "    New-Item -ItemType Junction -Path $target -Target $store | Out-Null",
-        "}"
-    ],
-    "uninstaller": {
-        "script": [
-            "$target = \"$env:LOCALAPPDATA\\NectarLink\"",
-            "if ((Get-Item $target -Force -ErrorAction SilentlyContinue).LinkType -eq 'Junction') {",
-            "    cmd /c rmdir \"$target\"",
-            "}"
+    "persist": [
+        [
+            "$env:LOCALAPPDATA\\NectarLink",
+            "NectarLink"
+        ],
+        [
+            "$env:LOCALAPPDATA\\NectarLink Setup",
+            "NectarLink Setup"
         ]
-    },
+    ],
     "notes": [
-        "配对记录、设置与历史重定向至 $persist_dir\\NectarLink",
+        "配对记录、设置与历史由 Scoop persist 接管，保存在 $persist_dir\\NectarLink",
         "首次启动请关闭「自动更新」，否则程序会自行覆盖安装目录，与 Scoop 的版本记录冲突",
         "配对密钥由 Windows DPAPI 保护，persist 目录拷到另一台电脑或另一个账户上无法解密",
         "拆包安装不注册虚拟摄像头 Sparse Package，手机当摄像头功能可能不可用（且仅 Windows 11）",
