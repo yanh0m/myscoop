@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "description": "NectarLink - 安卓手机与 Windows/Linux 电脑互联，通知/短信/剪贴板/文件/投屏，本地优先端到端加密",
     "homepage": "https://github.com/thtbee/nectarlink",
     "license": "GPL-3.0-or-later",
