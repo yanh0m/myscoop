@@ -1,17 +1,17 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "description": "NectarLink - 安卓手机与 Windows/Linux 电脑互联，通知/短信/剪贴板/文件/投屏，本地优先端到端加密",
     "homepage": "https://github.com/thtbee/nectarlink",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-x64-setup.exe#/setup.exe",
-            "hash": "099213ad4d6e3cafce48e3088c439e3ce17ecc478dded81e546bf52f86f06617"
+            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-x64-setup.exe#/setup.exe",
+            "hash": "a805bbbc18c52c1a320b61926c65f5466104cfa41fc6c0a261b162e54f5206b8"
         },
         "arm64": {
-            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-arm64-setup.exe#/setup.exe",
-            "hash": "12c06584d41593359c7c86f15d1dddf3c7c32c3a4444805724a67fef9db79cf9"
+            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-arm64-setup.exe#/setup.exe",
+            "hash": "85d90e49605bc61e2c4d98da8dd1a02fa20c3f75375cd62a76719e3c8e0b7a69"
         }
     },
     "installer": {
@@ -34,13 +34,9 @@
         "$env:LOCALAPPDATA\\NectarLink",
         "$env:LOCALAPPDATA\\NectarLink Setup"
     ],
-    "post_install": [
-        "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Install"
-    ],
+    "post_install": "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Install",
     "uninstaller": {
-        "script": [
-            "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Uninstall"
-        ]
+        "script": "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Uninstall"
     },
     "notes": [
         "配对记录、设置与历史通过本库 util\\link.ps1 链接至 $persist_dir\\NectarLink 与 $persist_dir\\NectarLink Setup",
