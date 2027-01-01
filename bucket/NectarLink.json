@@ -34,10 +34,19 @@
         "$env:LOCALAPPDATA\\NectarLink",
         "$env:LOCALAPPDATA\\NectarLink Setup"
     ],
-    "post_install": "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Install",
+    "post_install": [
+        "$nlRoot = Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent",
+        ". (Join-Path $nlRoot 'buckets\\myscoop\\util\\link.ps1')",
+        "Invoke-AppLink -Action Install"
+    ],
     "uninstaller": {
-        "script": "$b = (Get-Content \"$dir\\install.json\" -Raw | ConvertFrom-Json).bucket; . \"$(Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent)\\buckets\\$b\\util\\link.ps1\"; Invoke-AppLink -Action Uninstall"
+        "script": [
+            "$nlRoot = Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent",
+            ". (Join-Path $nlRoot 'buckets\\myscoop\\util\\link.ps1')",
+            "Invoke-AppLink -Action Uninstall"
+        ]
     },
+
     "notes": [
         "配对记录、设置与历史通过本库 util\\link.ps1 链接至 $persist_dir\\NectarLink 与 $persist_dir\\NectarLink Setup",
         "首次启动请关闭「自动更新」，否则程序会自行覆盖安装目录，与 Scoop 的版本记录冲突",
