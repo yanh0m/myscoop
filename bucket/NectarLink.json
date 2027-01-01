@@ -7,11 +7,11 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-x64-setup.exe#/dl.7z",
-            "hash": "099213ad4d6e3cafce48e3088c439e3ce17ecc478dded81e546bf52f86f06617"
+            "hash": "a805bbbc18c52c1a320b61926c65f5466104cfa41fc6c0a261b162e54f5206b8"
         },
         "arm64": {
             "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-arm64-setup.exe#/dl.7z",
-            "hash": "12c06584d41593359c7c86f15d1dddf3c7c32c3a4444805724a67fef9db79cf9"
+            "hash": "85d90e49605bc61e2c4d98da8dd1a02fa20c3f75375cd62a76719e3c8e0b7a69"
         }
     },
     "pre_install": [
